@@ -1,6 +1,6 @@
 {
   "name": "multi-frigate",
-  "version": "0.2.1",
+  "version": "0.0.2",
   "private": true,
   "dependencies": {
     "@cycjimmy/jsmpeg-player": "^6.0.5",
@@ -33,6 +33,7 @@
     "degit": "^2.8.4",
     "embla-carousel-react": "^8.0.0-rc10",
     "global": "^4.4.0",
+    "http-proxy-middleware": "^3.0.5",
     "i18next": "^23.10.1",
     "i18next-browser-languagedetector": "^7.2.0",
     "idb-keyval": "^6.2.1",
@@ -88,6 +89,7 @@
       "last 1 safari version"
     ]
   },
+  "proxy": "http://backend:4000",
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@types/strftime": "^0.9.8",

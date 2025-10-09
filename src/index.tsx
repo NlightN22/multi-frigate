@@ -1,16 +1,16 @@
-import { ReactKeycloakProvider } from '@react-keycloak/web';
 import { createContext } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './services/i18n';
-import keycloakInstance from './services/keycloak-config';
 import OverlayCogwheelLoader from './shared/components/loaders/OverlayCogwheelLoader';
 import RootStore from './shared/stores/root.store';
 import { isProduction } from './shared/env.const';
 import { ErrorBoundary } from 'react-error-boundary';
 import ErrorFallback from './shared/components/error.boundaries/ErrorFallback';
+import { ReactKeycloakProvider } from '@react-keycloak/web';
+import keycloak from './services/keycloak-config';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -30,24 +30,19 @@ const tokenLogger = (tokens: any) => {
 }
 
 root.render(
-  <ReactKeycloakProvider
-    authClient={keycloakInstance}
-    LoadingComponent={<OverlayCogwheelLoader />}
-    onEvent={eventLogger}
-    onTokens={tokenLogger}
-    initOptions={{
-      onLoad: 'login-required',
-      checkLoginIframe: false
-    }}
-  >
-    <ErrorBoundary FallbackComponent={ErrorFallback}>
+  <ErrorBoundary FallbackComponent={ErrorFallback}>
+    <ReactKeycloakProvider
+      authClient={keycloak}
+      onEvent={eventLogger}
+      onTokens={tokenLogger}
+    >
       <Context.Provider value={rootStore}>
         <BrowserRouter>
           <App />
         </BrowserRouter>
       </Context.Provider>
-    </ErrorBoundary>
-  </ReactKeycloakProvider>
+    </ReactKeycloakProvider>
+  </ErrorBoundary>
 );
 
 // If you want to start measuring performance in your app, pass a function
