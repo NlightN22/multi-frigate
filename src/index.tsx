@@ -2,6 +2,7 @@ import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 import '@mantine/dates/styles.css';
 import '@mantine/carousel/styles.css';
+import { MantineProvider } from '@mantine/core';
 import { ReactKeycloakProvider } from '@react-keycloak/web';
 import { createContext } from 'react';
 import ReactDOM from 'react-dom/client';
@@ -36,7 +37,7 @@ const tokenLogger = (tokens: any) => {
 root.render(
   <ReactKeycloakProvider
     authClient={keycloakInstance}
-    LoadingComponent={<OverlayCogwheelLoader />}
+    LoadingComponent={<MantineProvider><OverlayCogwheelLoader /></MantineProvider>}
     onEvent={eventLogger}
     onTokens={tokenLogger}
     initOptions={{
