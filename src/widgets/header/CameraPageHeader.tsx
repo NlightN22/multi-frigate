@@ -4,7 +4,7 @@ import { recordingsPageQuery } from '../../pages/RecordingsPage';
 import { routesPath } from '../../router/routes.path';
 import { GetCameraWHostWConfig } from '../../services/frigate.proxy/frigate.schema';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAdminRole } from '../../hooks/useAdminRole';
 import { hostConfigPageQuery } from '../../pages/HostConfigPage';
 

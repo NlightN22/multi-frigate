@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Context } from '..';
 import { routesPath } from '../router/routes.path';
 import CogWheelWithText from '../shared/components/loaders/CogWheelWithText';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const Forbidden = () => {
     const { t } = useTranslation()

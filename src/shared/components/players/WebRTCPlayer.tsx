@@ -35,11 +35,11 @@ export default function WebRtcPlayer({
 }: WebRtcPlayerProps) {
   // camera states
 
-  const pcRef = useRef<RTCPeerConnection | undefined>();
+  const pcRef = useRef<RTCPeerConnection | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [bufferTimeout, setBufferTimeout] = useState<NodeJS.Timeout>();
-  const videoLoadTimeoutRef = useRef<NodeJS.Timeout>();
+  const videoLoadTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const PeerConnection = useCallback(
     async (media: string) => {

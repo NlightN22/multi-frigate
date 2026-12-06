@@ -9,7 +9,7 @@ import * as monaco from "monaco-editor";
 import { SchemasSettings, configureMonacoYaml } from 'monaco-yaml';
 import { useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router';
 import { useAdminRole } from '../hooks/useAdminRole';
 import { frigateApi, frigateQueryKeys, mapHostToHostname, proxyApi } from '../services/frigate.proxy/frigate.api';
 import { GetFrigateHost } from '../services/frigate.proxy/frigate.schema';
@@ -42,7 +42,7 @@ const HostConfigPage = () => {
   const queryParams = useMemo(() => {
     return new URLSearchParams(location.search);
   }, [location.search])
-  const host = useRef<GetFrigateHost | undefined>()
+  const host = useRef<GetFrigateHost | undefined>(undefined)
 
   let { id } = useParams<'id'>()
   const { isAdmin, isLoading: adminLoading } = useAdminRole()

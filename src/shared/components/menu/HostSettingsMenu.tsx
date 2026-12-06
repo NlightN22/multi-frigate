@@ -2,7 +2,7 @@ import { Button, Menu, rem } from '@mantine/core';
 import { IconEdit, IconGraph, IconRotateClockwise, IconSettings } from '@tabler/icons-react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { routesPath } from '../../../router/routes.path';
 import { mapHostToHostname, proxyApi } from '../../../services/frigate.proxy/frigate.api';
 import { GetFrigateHost } from '../../../services/frigate.proxy/frigate.schema';

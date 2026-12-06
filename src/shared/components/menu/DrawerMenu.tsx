@@ -2,7 +2,7 @@ import { Burger, Drawer, Flex, UnstyledButton } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import React from 'react';
 import { LinkItem } from '../../../widgets/header/HeaderAction';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAdminRole } from '../../../hooks/useAdminRole';
 import classes from './DrawerMenu.module.css';
 

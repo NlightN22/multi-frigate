@@ -1,7 +1,7 @@
 import { AppShell } from "@mantine/core";
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import AppRouter from './router/AppRouter';
 import { routesPath } from './router/routes.path';
 import RightSideBar from "./shared/components/RightSideBar";

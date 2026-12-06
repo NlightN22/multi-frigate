@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react-lite';
 import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Context } from '../..';
 import CameraSelect from '../../shared/components/filters/CameraSelect';
 import DateRangeSelect from '../../shared/components/filters/DateRangeSelect';

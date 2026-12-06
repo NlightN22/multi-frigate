@@ -1,5 +1,5 @@
 import { makeAutoObservable } from "mobx";
-import { NavigateOptions } from "react-router-dom";
+import { NavigateOptions } from "react-router";
 import { mainPageParams } from "../../pages/MainPage";
 import { isProduction } from "../env.const";
 

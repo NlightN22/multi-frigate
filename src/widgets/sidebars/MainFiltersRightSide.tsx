@@ -5,7 +5,7 @@ import { Context } from '../..';
 import HostSelect from '../../shared/components/filters/HostSelect';
 import UserTagsFilter from '../../shared/components/filters/UserTagsFilter';
 import { isProduction } from '../../shared/env.const';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 
 const MainFiltersRightSide = () => {

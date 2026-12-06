@@ -32,7 +32,7 @@ const ErrorFallback: React.FC<FallbackProps> = ({
             }}
         >
             <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Something went wrong</h1>
-            <pre style={{ marginBottom: '1rem', color: '#d9534f' }}>{error.message}</pre>
+            <pre style={{ marginBottom: '1rem', color: '#d9534f' }}>{error instanceof Error ? error.message : String(error)}</pre>
             <button
                 onClick={handleResetErrorBoundary}
                 style={{

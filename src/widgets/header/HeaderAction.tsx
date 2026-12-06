@@ -1,5 +1,5 @@
 import { Button, Container, Flex, Group, Menu } from "@mantine/core";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAdminRole } from "../../hooks/useAdminRole";
 import { routesPath } from "../../router/routes.path";
 import UserMenu from '../../shared/components/UserMenu';

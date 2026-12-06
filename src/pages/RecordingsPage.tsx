@@ -2,7 +2,7 @@
 import { Flex, Text } from '@mantine/core';
 import { observer } from 'mobx-react-lite';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { Context } from '..';
 import { isProduction } from '../shared/env.const';
 import { dateToQueryString, parseQueryDateToDate } from '../shared/utils/dateUtil';

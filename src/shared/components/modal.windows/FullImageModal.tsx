@@ -1,8 +1,8 @@
-import { Carousel, useAnimationOffsetEffect } from '@mantine/carousel';
+import { Carousel } from '@mantine/carousel';
 import { Modal } from '@mantine/core';
 import type { EmblaCarouselType } from 'embla-carousel';
 import { useMediaQuery } from '@mantine/hooks';
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import CardCarousel from '../CardCarousel';
 import { Context } from '../../..';
 import { observer } from 'mobx-react-lite';
@@ -23,7 +23,12 @@ const FullImageModal = ({ images, opened, open, close }: FullImageModalProps) =>
 
     const TRANSITION_DURATION = 100
     const [embla, setEmbla] = useState<EmblaCarouselType | null>(null)
-    useAnimationOffsetEffect(embla, TRANSITION_DURATION)
+    // embla measures slides while modal is still animating, so re-init it when the animation is over
+    useEffect(() => {
+        if (!embla) return
+        const timeoutId = setTimeout(() => embla.reInit(), TRANSITION_DURATION)
+        return () => clearTimeout(timeoutId)
+    }, [embla])
 
     const isMobile = useMediaQuery(dimensions.mobileSize)
 
@@ -61,7 +66,7 @@ const FullImageModal = ({ images, opened, open, close }: FullImageModalProps) =>
             <Carousel
                 getEmblaApi={setEmbla}
                 withIndicators
-                loop
+                emblaOptions={{ loop: true }}
                 classNames={{
                     root: classes.carousel,
                     controls: classes.carouselControls,

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { useAdminRole } from '../hooks/useAdminRole';
 import { frigateApi, frigateQueryKeys, mapHostToHostname, proxyApi } from '../services/frigate.proxy/frigate.api';
 import { GetFrigateHost } from '../services/frigate.proxy/frigate.schema';
@@ -31,7 +31,7 @@ enum SelectorItems {
 const HostSystemPage = () => {
     const { t } = useTranslation()
     const { isAdmin } = useAdminRole()
-    const host = useRef<GetFrigateHost | undefined>()
+    const host = useRef<GetFrigateHost | undefined>(undefined)
     const [selector, setSelector] = useState(SelectorItems.Cameras)
 
     let { id: paramHostId } = useParams<'id'>()

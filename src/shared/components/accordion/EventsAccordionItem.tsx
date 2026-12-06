@@ -7,7 +7,7 @@ import PlayControl from '../buttons/PlayControl';
 import EventPanel from './EventPanel';
 import { EventFrigate } from '../../../types/event';
 import { unixTimeToDate, getDurationFromTimestamps } from '../../utils/dateUtil';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { routesPath } from '../../../router/routes.path';
 import { proxyApi } from '../../../services/frigate.proxy/frigate.api';
 import { useTranslation } from 'react-i18next';

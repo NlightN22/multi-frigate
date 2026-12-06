@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import { eventsQueryParams } from "../../pages/EventsPage";
-import { NavigateOptions } from "react-router-dom";
+import { NavigateOptions } from "react-router";
 
 interface Filters {
     hostId?: string

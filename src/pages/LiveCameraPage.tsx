@@ -2,7 +2,7 @@ import { Flex } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { frigateApi, frigateQueryKeys } from '../services/frigate.proxy/frigate.api';
 import OverlayCogwheelLoader from '../shared/components/loaders/OverlayCogwheelLoader';
 import Player from '../widgets/Player';

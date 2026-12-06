@@ -1,5 +1,6 @@
 import { Box, Flex, Indicator, Text } from '@mantine/core';
 import { DatePickerInput } from '@mantine/dates';
+import dayjs from 'dayjs';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,8 +15,12 @@ const DateRangeSelectFilter: FC<DateRangeSelectFilterProps> = ({
 }: DateRangeSelectFilterProps) => {
     const { t } = useTranslation()
 
-    const handlePick = (value: [Date | null, Date | null]) => {
-        if (onChange) onChange(value)
+    // Mantine dates 8+ works with 'YYYY-MM-DD' strings, component API stays with Date objects
+    const toDate = (date: string | null): Date | null => date ? dayjs(date).toDate() : null
+    const toString = (date: Date | null): string | null => date ? dayjs(date).format('YYYY-MM-DD') : null
+
+    const handlePick = (value: [string | null, string | null]) => {
+        if (onChange) onChange([toDate(value[0]), toDate(value[1])])
     }
 
     return (
@@ -34,10 +39,10 @@ const DateRangeSelectFilter: FC<DateRangeSelectFilterProps> = ({
                 type="range"
                 mx="auto"
                 maw={400}
-                value={value}
+                value={value ? [toString(value[0]), toString(value[1])] : undefined}
                 onChange={handlePick}
                 renderDay={(date) => {
-                    const day = date.getDate();
+                    const day = dayjs(date).date();
                     const now = new Date().getDate()
                     return (
                       <Indicator size={6} color="red" offset={-5} disabled={day !== now}>

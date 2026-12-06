@@ -1,6 +1,6 @@
 import { Flex } from '@mantine/core';
 import { observer } from 'mobx-react-lite';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import VideoPlayer from '../shared/components/players/VideoPlayer';
 import NotFound from './404';
 

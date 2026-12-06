@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
-      // monaco-editor >=0.5x exports map hides the deep esm path used by monaco-worker-manager
+      // still needed with monaco-editor 0.58 + monaco-worker-manager 2.x: exports map hides the deep esm path
       { find: /^monaco-editor\/esm\/(.*)$/, replacement: fileURLToPath(new URL('./node_modules/monaco-editor/esm/$1', import.meta.url)) },
     ],
   },
