@@ -30,7 +30,7 @@
     "konva": "^9.3.22",
     "mobx": "^7",
     "mobx-react-lite": "^5",
-    "monaco-editor": "^0.58.0",
+    "monaco-editor": "~0.54.0",
     "monaco-yaml": "^5.5.1",
     "react": "^19",
     "react-device-detect": "^2.2.3",
@@ -69,5 +69,10 @@
     "jsdom": "^31.0.1",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "resolutions": {
+    "dompurify": "^3.4.18",
+    "yaml": "^2.8.3",
+    "@babel/runtime": "^7.26.10"
   }
 }
