@@ -36,6 +36,16 @@ services:
 docker compose up -d
 ```
 For https connections you can use reverse proxy
+# Build from source
+Requirements: Node.js 22.13+ or 24 (LTS), yarn 1.
+```bash
+yarn            # install packages
+yarn dev        # dev server on 127.0.0.1:5173, config in .env.development
+yarn test       # unit tests (vitest)
+yarn build      # type check + production build into ./build
+```
+The app is built with Vite. Development variables are `REACT_APP_FRIGATE_PROXY`, `REACT_APP_OPENID_SERVER`, `REACT_APP_REALM`, `REACT_APP_CLIENT_ID` (`.env.development`); in Docker the same values come from the container environment (`FRIGATE_PROXY`, `OPENID_SERVER`, `REALM`, `CLIENT_ID`).
+Docker image: `yarn build`, then `docker build -t oncharterliz/multi-frigate:latest .`
 # Example
 ![Main Page](example/screens/MainPage_1.png)
 ![Main Page](example/screens/MainPage_2.png)
