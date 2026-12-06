@@ -1,0 +1,12 @@
+.button {
+  background-color: var(--mantine-color-blue-7);
+  border-radius: 1rem;
+  padding: 0.4rem 1rem;
+  color: var(--mantine-color-white);
+  font-size: 14px;
+  font-weight: 600;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--mantine-color-blue-7), black 20%);
+  }
+}

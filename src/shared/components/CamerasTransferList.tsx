@@ -1,4 +1,4 @@
-import { Button, Flex, Text, TransferList, TransferListData, TransferListItem } from '@mantine/core';
+import { Button, Flex, Text } from '@mantine/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { frigateApi, frigateQueryKeys } from '../../services/frigate.proxy/friga
 import { isProduction } from '../env.const';
 import RetryError from './RetryError';
 import CenteredCogwheelLoader from './loaders/CenteredCogwheelLoader';
+import TransferList, { TransferListData, TransferListItem } from './TransferList';
 
 interface CamerasTransferListProps {
     roleId: string
@@ -69,7 +70,6 @@ const CamerasTransferList = ({
                 <Button mt='1rem' miw='5rem' onClick={handleSave}>{t('save')}</Button>
                 </Flex>
             <TransferList
-                transferAllMatchingFilter
                 listHeight={500}
                 mt='1rem'
                 value={lists}
@@ -77,7 +77,6 @@ const CamerasTransferList = ({
                 searchPlaceholder={t('search')}
                 nothingFound={t('nothingHere')}
                 titles={[t('notAllowed'), t('allowed')]}
-                breakpoint="sm"
             />
         </>
     );

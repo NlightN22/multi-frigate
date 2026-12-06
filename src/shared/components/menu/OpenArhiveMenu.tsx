@@ -24,12 +24,12 @@ const OpenArhiveMenu: FC<OpenArhiveMenuProps> = ({
             </Menu.Target>
             <Menu.Item
                 onClick={() => handleClickMenuItem(0)}
-                icon={<IconCameraAi style={{ width: rem(14), height: rem(14) }} />}>
+                leftSection={<IconCameraAi style={{ width: rem(14), height: rem(14) }} />}>
                 {t('events')}
             </Menu.Item>
             <Menu.Item
                 onClick={() => handleClickMenuItem(1)}
-                icon={<IconCamera style={{ width: rem(14), height: rem(14) }} />}>
+                leftSection={<IconCamera style={{ width: rem(14), height: rem(14) }} />}>
                 {t('recordings')}
             </Menu.Item>
         </Menu>

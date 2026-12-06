@@ -60,8 +60,8 @@ const DayAccordion = ({
 
   if (!recordSummary || recordSummary.hours.length < 1) return <Text>Not have record at {recordSummary?.day}</Text>
 
-  const handleOpenItem = (value: string) => {
-    setOpenedValue(value !== openedValue ? value : undefined)
+  const handleOpenItem = (value: string | null) => {
+    setOpenedValue(value && value !== openedValue ? value : undefined)
     recStore.playedItem = undefined
   }
 
@@ -72,7 +72,7 @@ const DayAccordion = ({
       key={recordSummary.day}
       variant='separated'
       radius="md" w='100%'
-      value={openedValue}
+      value={openedValue ?? null}
       onChange={handleOpenItem}
     >
       {dayItems}

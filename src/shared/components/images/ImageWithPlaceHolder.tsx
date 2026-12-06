@@ -1,8 +1,9 @@
-import { ImageProps, Image, Center } from '@mantine/core';
+import { Image, Center } from '@mantine/core';
+import { ImgProps } from '../../../types/image';
 import { IconPhotoOff } from '@tabler/icons-react';
 import React from 'react';
 
-const ImageWithPlaceHolder = (props: ImageProps) => {
+const ImageWithPlaceHolder = (props: ImgProps) => {
     if (props.src && (typeof props.src === 'string')) return (
         <Image {...props} />
     )

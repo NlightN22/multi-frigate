@@ -2,9 +2,9 @@ import React, { useMemo } from 'react'
 import { CameraConfig } from '../../../types/frigateConfig'
 import { Point } from '../../utils/maskPoint'
 import { OneSelectItem } from './OneSelectFilter'
-import { Flex, Select, Button, MantineStyleSystemProps } from '@mantine/core'
+import { Flex, Select, Button, MantineStyleProps } from '@mantine/core'
 
-interface MaskSelectProps extends MantineStyleSystemProps {
+interface MaskSelectProps extends MantineStyleProps {
     cameraConfig: CameraConfig
     onSelect: (mask?: MaskItem) => void
 }
@@ -83,7 +83,7 @@ const MaskSelect: React.FC<MaskSelectProps> = ({
         }
     }, [cameraConfig])
 
-    const handleSelect = (id: string) => {
+    const handleSelect = (id: string | null) => {
         const mask = [...motions, ...zones, ...objects].find(item => item.id === id)
         onSelect(mask)
     }

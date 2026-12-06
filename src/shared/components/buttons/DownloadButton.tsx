@@ -22,7 +22,7 @@ const DownloadButton: FC<DownloadButtonProps> = ({
             href={link}
             download
             variant="outline"
-            leftIcon={<IconDownload size="0.9rem" />}
+            leftSection={<IconDownload size="0.9rem" />}
             onClick={handleOnClick}
         >
             {t('download')}

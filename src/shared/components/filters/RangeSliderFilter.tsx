@@ -1,4 +1,4 @@
-import { Box, Flex, RangeSlider, RangeSliderProps, SpacingValue, SystemProp, Text } from '@mantine/core';
+import { Box, Flex, RangeSlider, RangeSliderProps, MantineSpacing, StyleProp, Text } from '@mantine/core';
 import { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import CloseWithTooltip from '../buttons/CloseWithTooltip';
@@ -8,12 +8,12 @@ interface SliderFilterProps {
     min: number
     max: number
     value?: [number, number]
-    spaceBetween?: SystemProp<SpacingValue>
+    spaceBetween?: StyleProp<MantineSpacing>
     label?: string
     defaultValue?: [number, number]
     textClassName?: string
     sliderProps?: RangeSliderProps
-    display?: SystemProp<CSSProperties['display']>
+    display?: StyleProp<CSSProperties['display']>
     showClose?: boolean,
     changedState?(id: string, value: [number, number]): void
     onClose?(): void

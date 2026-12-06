@@ -95,10 +95,10 @@ const FrigateStorageStateTable: React.FC<TableProps> = ({
     const rows = tableData.map(item => {
         return (
             <tr key={item.cameraName}>
-                <td><Text align='center'>{item.cameraName}</Text></td>
-                <td><Text align='center'>{formatMBytes(item.usage)}</Text></td>
-                <td><Text align='center'>{item.usagePercent.toFixed(4)} %</Text></td>
-                <td><Text align='center'>{item.sreamBandwidth.toFixed(2) } MiB/hr</Text></td>
+                <td><Text ta='center'>{item.cameraName}</Text></td>
+                <td><Text ta='center'>{formatMBytes(item.usage)}</Text></td>
+                <td><Text ta='center'>{item.usagePercent.toFixed(4)} %</Text></td>
+                <td><Text ta='center'>{item.sreamBandwidth.toFixed(2) } MiB/hr</Text></td>
             </tr>
         )
     })
@@ -109,10 +109,10 @@ const FrigateStorageStateTable: React.FC<TableProps> = ({
         const totalUsagePercent = tableData.reduce((acc, curr) => acc + curr.usagePercent, 0)
         return (
             <tr key={totalUsage}>
-                <td><Text align='center'>{t('cameraStorageTable.total')}</Text></td>
-                <td><Text align='center'>{formatMBytes(totalUsage)}</Text></td>
-                <td><Text align='center'>{totalUsagePercent.toFixed(4)} %</Text></td>
-                <td><Text align='center'>{totalStreamBandwidth.toFixed(2)} MiB/hr</Text></td>
+                <td><Text ta='center'>{t('cameraStorageTable.total')}</Text></td>
+                <td><Text ta='center'>{formatMBytes(totalUsage)}</Text></td>
+                <td><Text ta='center'>{totalUsagePercent.toFixed(4)} %</Text></td>
+                <td><Text ta='center'>{totalStreamBandwidth.toFixed(2)} MiB/hr</Text></td>
             </tr>
         )        
     }

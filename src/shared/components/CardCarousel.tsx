@@ -1,5 +1,5 @@
 import { Carousel } from '@mantine/carousel';
-import { AspectRatio, Image, createStyles, Text } from '@mantine/core';
+import { AspectRatio } from '@mantine/core';
 import React from 'react';
 import ImageWithPlaceHolder from './images/ImageWithPlaceHolder';
 
@@ -22,7 +22,7 @@ const CardCarousel = ({ image, onClick, ratio, height }: CardCarouselProps) => {
                         e.stopPropagation()
                         handleImageClick()
                     }}
-                    src={image} height={height} />
+                    src={image} h={height} />
             </AspectRatio>
         </Carousel.Slide>
     );

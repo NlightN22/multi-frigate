@@ -178,7 +178,7 @@ const RolesSettingsForm: React.FC<RolesSettingsFormProps> = ({
     if (isError) return <RetryError onRetry={refetch} />
     if (allRoles.length < 1) return (
         <>
-            <Text align='center' mt='lg'>{t('settingsPage.emptyRolesNotify')}</Text>
+            <Text ta='center' mt='lg'>{t('settingsPage.emptyRolesNotify')}</Text>
             <Button mt='md' onClick={() => updateRoles.mutate()}>{t('settingsPage.updateRoles')}</Button>
         </>
     )

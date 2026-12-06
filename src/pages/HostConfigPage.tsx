@@ -1,4 +1,4 @@
-import { Button, Flex, useMantineTheme } from '@mantine/core';
+import { Button, Flex, useComputedColorScheme } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import Editor, { Monaco } from '@monaco-editor/react';
@@ -46,7 +46,7 @@ const HostConfigPage = () => {
 
   let { id } = useParams<'id'>()
   const { isAdmin, isLoading: adminLoading } = useAdminRole()
-  const theme = useMantineTheme();
+  const computedColorScheme = useComputedColorScheme('light');
   const { isPending: configPending, error: configError, data: config, refetch } = useQuery({
     queryKey: [frigateQueryKeys.getFrigateHost, id],
     queryFn: async () => {
@@ -172,7 +172,7 @@ const HostConfigPage = () => {
           defaultLanguage='yaml'
           value={config}
           defaultValue="// Data empty"
-          theme={theme.colorScheme === "dark" ? "vs-dark" : "vs-light"}
+          theme={computedColorScheme === "dark" ? "vs-dark" : "vs-light"}
           beforeMount={handleEditorWillMount}
           onMount={handleEditorDidMount}
         />

@@ -36,7 +36,7 @@ const AccessSettings = () => {
     if (!isProduction) console.log('AccessSettings rendered')
     return (
         <Flex w='100%' h='100%' direction='column'>
-            <Text align='center' size='xl'>{t('pleaseSelectRole')}</Text>
+            <Text ta='center' size='xl'>{t('pleaseSelectRole')}</Text>
             <Flex justify='space-between' align='center' w='100%'>
                 {!isMobile ? <Group w='40%' /> : <></>}
                 <RoleSelectFilter

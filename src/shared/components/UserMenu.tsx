@@ -52,10 +52,10 @@ const UserMenu = ({ user }: UserMenuProps) => {
             withinPortal
         >
             <Menu.Target>
-                <Button variant="subtle" uppercase pl={0}>
-                    <Group spacing={7}>
+                <Button variant="subtle" tt="uppercase" pl={0}>
+                    <Group gap={7}>
                         <Avatar src={user.image} alt={user.name} radius="xl" size={33} mr={5} />
-                        <Text weight={600} size="sm" sx={{ lineHeight: 1 }} mr={3}>
+                        <Text fw={600} size="sm" style={{ lineHeight: 1 }} mr={3}>
                             {user.name}
                         </Text>
                     </Group>

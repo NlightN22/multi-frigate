@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  top: 50%;
+  height: 5em;
+  width: 2.5em;
+  transition: transform 0.3s ease-in-out;
+  transform: translateX(0);
+
+  ul {
+    padding-left: 0;
+  }
+
+  &[data-side='left'] {
+    padding-left: 0.7em;
+    left: -1em;
+  }
+
+  &[data-side='right'] {
+    padding-right: 0.7em;
+    right: -1em;
+  }
+
+  &[data-side='left'][data-hide] {
+    transform: translateX(-100%);
+  }
+
+  &[data-side='right'][data-hide] {
+    transform: translateX(100%);
+  }
+}

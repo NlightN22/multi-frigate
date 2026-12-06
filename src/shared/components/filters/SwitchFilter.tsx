@@ -1,4 +1,4 @@
-import { Box, Flex, SpacingValue, Switch, SystemProp, Text } from '@mantine/core';
+import { Box, Flex, MantineSpacing, Switch, StyleProp, Text } from '@mantine/core';
 import { CSSProperties, ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import CloseWithTooltip from '../buttons/CloseWithTooltip';
@@ -7,10 +7,10 @@ interface SwitchFilterProps {
     id: string
     value?: boolean,
     defaultValue?: boolean,
-    spaceBetween?: SystemProp<SpacingValue>
+    spaceBetween?: StyleProp<MantineSpacing>
     label?: string
     textClassName?: string
-    display?: SystemProp<CSSProperties['display']>
+    display?: StyleProp<CSSProperties['display']>
     showClose?: boolean
     changedState?(id: string, value: boolean): void
     onClose?(): void

@@ -81,10 +81,10 @@ const FrigateCamerasStateTable = ({
     const rows = tableData.map(item => {
         return (
             <tr key={item.cameraName + item.process}>
-                <td><Text align='center'>{item.cameraName}</Text></td>
+                <td><Text ta='center'>{item.cameraName}</Text></td>
                 <td>
                     <Flex justify='center'>
-                        <Text align='center' mr='0.2rem'>{item.process}</Text>
+                        <Text ta='center' mr='0.2rem'>{item.process}</Text>
                         {item.process !== ProcessType.Ffmpeg ? null :
                             <IconZoomQuestion
                                 color='cyan'
@@ -92,10 +92,10 @@ const FrigateCamerasStateTable = ({
                                 onClick={() => handleFfprobe(item.cameraName)} />}
                     </Flex>
                 </td>
-                <td><Text align='center'>{item.pid}</Text></td>
-                <td><Text align='center'>{item.fps}</Text></td>
-                <td><Text align='center'>{item.cpu}</Text></td>
-                <td><Text align='center'>{item.mem}</Text></td>
+                <td><Text ta='center'>{item.pid}</Text></td>
+                <td><Text ta='center'>{item.fps}</Text></td>
+                <td><Text ta='center'>{item.cpu}</Text></td>
+                <td><Text ta='center'>{item.mem}</Text></td>
             </tr>
         )
     })

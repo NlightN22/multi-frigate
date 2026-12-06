@@ -1,0 +1,24 @@
+.burger {
+  @media (min-width: 48em) {
+    display: none;
+  }
+}
+
+.drawerButton {
+  color: light-dark(#228be6, #a5d8ff);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0.3rem;
+  height: 2.5rem;
+  text-align: center;
+  border-radius: 0.5rem;
+  transition: background-color 0.5s;
+
+  &:hover {
+    background-color: light-dark(var(--mantine-color-cyan-1), color-mix(in srgb, var(--mantine-color-cyan-9), black 50%));
+  }
+
+  &:active {
+    background-color: light-dark(color-mix(in srgb, var(--mantine-color-cyan-1), black 10%), color-mix(in srgb, var(--mantine-color-cyan-9), black 60%));
+  }
+}

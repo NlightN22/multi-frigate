@@ -29,7 +29,7 @@ export const FfprobeModal = ({ context, id, innerProps }: ContextModalProps<Ffpr
         if (res.return_code !== 0) {
             return (
                 <div key={streamIndex}>
-                    <Center><Text weight={700}>Stream: {streamIndex}</Text></Center>
+                    <Center><Text fw={700}>Stream: {streamIndex}</Text></Center>
                     <Text>{res.return_code}</Text>
                     <Text>{res.stderr}</Text>
                 </div>
@@ -46,7 +46,7 @@ export const FfprobeModal = ({ context, id, innerProps }: ContextModalProps<Ffpr
         ))
         return (
             <>
-                <Center><Text weight={700}>Stream: {streamIndex}</Text></Center>
+                <Center><Text fw={700}>Stream: {streamIndex}</Text></Center>
                 {flows}
             </>
         )

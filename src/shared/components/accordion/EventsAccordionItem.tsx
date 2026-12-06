@@ -85,7 +85,6 @@ const EventsAccordionItem = ({
                             maw={200}
                             mr='1rem'
                             fit="contain"
-                            withPlaceholder
                             src={proxyApi.eventThumbnailUrl(hostName, event.id)} />
                     }
                     {eventLabel(event)}

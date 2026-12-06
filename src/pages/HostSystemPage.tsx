@@ -80,7 +80,7 @@ const HostSystemPage = () => {
     const mappedCameraStat: CameraItem[] = mapCameraData()
     const storageStats = Object.entries(data.service.storage).map(([name, stats]) => {
         return (
-            <Grid.Col key={name + stats.mount_type} xs={6} sm={5} md={4} lg={3} p='0.2rem'>
+            <Grid.Col key={name + stats.mount_type} span={{ base: 12, xs: 6, sm: 5, md: 4, lg: 3 }} p='0.2rem'>
                 <StorageRingStat
                     used={stats.used}
                     free={stats.free}
@@ -109,7 +109,7 @@ const HostSystemPage = () => {
         if (!data?.gpu_usages) return null
 
         return Object.entries(data.gpu_usages).map(([name, stats]) => (
-            <Grid.Col key={`${name}-${stats.gpu}`} xs={7} sm={6} md={5} lg={4} p="0.2rem">
+            <Grid.Col key={`${name}-${stats.gpu}`} span={{ base: 12, xs: 7, sm: 6, md: 5, lg: 4 }} p="0.2rem">
                 <GpuStat
                     name={name}
                     decoder={stats.dec}
@@ -130,7 +130,7 @@ const HostSystemPage = () => {
             const cpu = data.cpu_usages ? data.cpu_usages[pid]?.cpu : '0'
             const mem = data.cpu_usages ? data.cpu_usages[pid]?.mem : '0'
             return (
-                <Grid.Col key={pid} xs={6} sm={5} md={4} lg={3} p='0.2rem'>
+                <Grid.Col key={pid} span={{ base: 12, xs: 6, sm: 5, md: 4, lg: 3 }} p='0.2rem'>
                     <DetectorsStat
                         name={name}
                         pid={pid}

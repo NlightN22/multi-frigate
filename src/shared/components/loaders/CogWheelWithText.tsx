@@ -26,7 +26,7 @@ const CogWheelWithText = ({ text }: CogWheelWithTextProps) => {
             pos='absolute'
             top='50%' 
             left='50%'
-            sx = {{transform: 'translate(-50%, -50%)'}}
+            style={{transform: 'translate(-50%, -50%)'}}
             fz='3rem' 
             fw={800}>{text}</Text>
         </Center>

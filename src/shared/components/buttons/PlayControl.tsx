@@ -1,17 +1,9 @@
-import { Flex, createStyles } from '@mantine/core';
+import { Flex } from '@mantine/core';
 import { IconPlayerPlayFilled, IconPlayerStopFilled } from '@tabler/icons-react';
 import AccordionControlButton from './AccordionControlButton';
 import { useTranslation } from 'react-i18next';
+import classes from './PlayControl.module.css';
 
-
-const useStyles = createStyles((theme) => ({
-    iconStop: {
-        color: theme.colors.red[5]
-    },
-    iconPlay: {
-        color: theme.colors.green[5]
-    }
-}))
 
 interface PlayControlProps {
     played: boolean,
@@ -23,7 +15,6 @@ const PlayControl = ({
     onClick
 }: PlayControlProps) => {
     const { t } = useTranslation()
-    const { classes } = useStyles();
 
     const handleClick = () => {
         if (onClick) onClick()

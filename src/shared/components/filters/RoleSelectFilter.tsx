@@ -6,7 +6,7 @@ import RetryError from '../RetryError';
 import CenteredCogwheelLoader from '../loaders/CenteredCogwheelLoader';
 import { OneSelectItem } from './OneSelectFilter';
 
-interface RoleSelectFilterProps extends Omit<SelectProps, 'data'> {
+interface RoleSelectFilterProps extends Omit<SelectProps, 'data' | 'onChange'> {
     onChange?: (roleId: string) => void
 }
 
@@ -26,9 +26,9 @@ const RoleSelectFilter: React.FC<RoleSelectFilterProps> = ({
 
     const rolesSelect: OneSelectItem[] = data.map(role => ({ value: role.id, label: role.name }))
 
-    const handleSelectRole = (value: string) => {
-        if (onChange) onChange(value)
-        setRoleId(value)
+    const handleSelectRole = (value: string | null) => {
+        if (onChange) onChange(value ?? '')
+        setRoleId(value ?? undefined)
     }
 
     return (

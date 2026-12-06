@@ -1,5 +1,6 @@
-import { Carousel, Embla, useAnimationOffsetEffect } from '@mantine/carousel';
-import { Modal, createStyles, getStylesRef, rem } from '@mantine/core';
+import { Carousel, useAnimationOffsetEffect } from '@mantine/carousel';
+import { Modal } from '@mantine/core';
+import type { EmblaCarouselType } from 'embla-carousel';
 import { useMediaQuery } from '@mantine/hooks';
 import React, { useContext, useState } from 'react';
 import CardCarousel from '../CardCarousel';
@@ -7,38 +8,7 @@ import { Context } from '../../..';
 import { observer } from 'mobx-react-lite';
 import { v4 as uuidv4 } from 'uuid'
 import { dimensions } from '../../dimensions/dimensions';
-
-// change to http://react-responsive-carousel.js.org/
-const useStyles = createStyles((theme) => ({
-    modal: {
-        display: 'flex'
-    },
-    carousel: {
-        height: "100%",
-        flex: 1,
-        '&:hover': {
-            [`& .${getStylesRef('carouselControls')}`]: {
-                opacity: 1,
-            },
-        },
-    },
-
-    carouselControls: {
-        ref: getStylesRef('carouselControls'),
-        transition: 'opacity 150ms ease',
-        opacity: 0,
-    },
-
-    carouselIndicator: {
-        width: rem(4),
-        height: rem(4),
-        transition: 'width 250ms ease',
-
-        '&[data-active]': {
-            width: rem(16),
-        },
-    },
-}))
+import classes from './FullImageModal.module.css';
 
 interface FullImageModalProps {
     images?: string[]
@@ -50,10 +20,9 @@ interface FullImageModalProps {
 const FullImageModal = ({ images, opened, open, close }: FullImageModalProps) => {
     const { modalStore } = useContext(Context)
     const { isFullImageOpened, fullImageData, closeFullImage } = modalStore
-    const { classes } = useStyles();
 
     const TRANSITION_DURATION = 100
-    const [embla, setEmbla] = useState<Embla | null>(null)
+    const [embla, setEmbla] = useState<EmblaCarouselType | null>(null)
     useAnimationOffsetEffect(embla, TRANSITION_DURATION)
 
     const isMobile = useMediaQuery(dimensions.mobileSize)

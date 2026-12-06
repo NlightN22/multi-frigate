@@ -123,8 +123,8 @@ const EventsAccordion = ({
         }
     }
 
-    const handleOpenItem = (value: string) => {
-        if (openedItem === value) {
+    const handleOpenItem = (value: string | null) => {
+        if (!value || openedItem === value) {
             setOpenedItem(undefined)
         } else {
             setOpenedItem(value)

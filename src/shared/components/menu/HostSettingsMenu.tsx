@@ -41,17 +41,17 @@ const HostSettingsMenu = ({ host }: HostSettingsMenuProps) => {
             <Menu.Dropdown>
                 <Menu.Item
                     onClick={handleConfig}
-                    icon={<IconEdit style={{ width: rem(14), height: rem(14) }} />}>
+                    leftSection={<IconEdit style={{ width: rem(14), height: rem(14) }} />}>
                     {t('hostMenu.editConfig')}
                 </Menu.Item>
                 <Menu.Item
                     onClick={handleRestart}
-                    icon={<IconRotateClockwise style={{ width: rem(14), height: rem(14) }} />}>
+                    leftSection={<IconRotateClockwise style={{ width: rem(14), height: rem(14) }} />}>
                     {t('hostMenu.restart')}
                 </Menu.Item>
                 <Menu.Item
                     onClick={handleSystem}
-                    icon={<IconGraph style={{ width: rem(14), height: rem(14) }} />}>
+                    leftSection={<IconGraph style={{ width: rem(14), height: rem(14) }} />}>
                     {t('hostMenu.system')}
                 </Menu.Item>
             </Menu.Dropdown>

@@ -1,4 +1,4 @@
-import { Flex, Group, useMantineTheme } from '@mantine/core';
+import { Flex, Group, useComputedColorScheme } from '@mantine/core';
 import { Editor, Monaco } from '@monaco-editor/react';
 import { observer } from 'mobx-react-lite';
 import * as monaco from 'monaco-editor';
@@ -8,7 +8,7 @@ import HeadSearch from '../shared/components/inputs/HeadSearch';
 
 const Test = () => {
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null)
-  const theme = useMantineTheme();
+  const computedColorScheme = useComputedColorScheme('light');
 
 
   const value = `
@@ -116,7 +116,7 @@ const Test = () => {
         ><HeadSearch /></Group>
         <Group
           w='25%'
-          position="right">
+          justify="flex-end">
         </Group>
       </Flex>
       <Flex justify='center' h='100%' direction='column' >
@@ -124,7 +124,7 @@ const Test = () => {
           defaultLanguage='yaml'
           value={value}
           defaultValue="// Data empty"
-          theme={theme.colorScheme === "dark" ? "vs-dark" : "vs-light"}
+          theme={computedColorScheme === "dark" ? "vs-dark" : "vs-light"}
           beforeMount={handleEditorWillMount}
           onMount={handleEditorDidMount}
         />

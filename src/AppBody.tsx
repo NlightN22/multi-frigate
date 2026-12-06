@@ -1,12 +1,12 @@
-import { AppShell, useMantineTheme, } from "@mantine/core";
-import { useState } from 'react';
+import { AppShell } from "@mantine/core";
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from "react-router-dom";
 import AppRouter from './router/AppRouter';
 import { routesPath } from './router/routes.path';
 import RightSideBar from "./shared/components/RightSideBar";
 import { isProduction } from './shared/env.const';
-import { HeaderAction } from './widgets/header/HeaderAction';
+import { HEADER_HEIGHT, HeaderAction } from './widgets/header/HeaderAction';
 
 const AppBody = () => {
     const { t } = useTranslation()
@@ -22,41 +22,44 @@ const AppBody = () => {
 
     const location = useLocation()
 
-    const pathsWithLeftSidebar: string[] = []
     const pathsWithRightSidebar: string[] = [routesPath.MAIN_PATH, routesPath.RECORDINGS_PATH, routesPath.EVENTS_PATH]
 
-    const [isLeftSideBarVisible, setVisibleLeftSidebar] = useState(pathsWithLeftSidebar.includes(location.pathname))
-    const [isRightSideBarVisible, setVisibleRightSidebar] = useState(pathsWithRightSidebar.includes(location.pathname))
+    const isRightSideBarAvailable = pathsWithRightSidebar.includes(location.pathname)
+    const [isRightSideBarOpened, setOpenedRightSidebar] = useState(true)
 
-    const handleRightSidebarChange = (isVisible: boolean) => {
-        setVisibleRightSidebar(isVisible);
-    };
+    // sidebar is opened every time user comes to a page with it
+    useEffect(() => {
+        setOpenedRightSidebar(true)
+    }, [location.pathname])
 
-    const theme = useMantineTheme();
+    const isRightSideBarShown = isRightSideBarAvailable && isRightSideBarOpened
 
     if (!isProduction) console.log("render AppBody")
     return (
         <AppShell
-            styles={{
-                main: {
-                    paddingLeft: !isLeftSideBarVisible ? "1rem" : '',
-                    paddingRight: !isRightSideBarVisible ? '1rem' : '',
-                    background: theme.colorScheme === 'dark' ? theme.colors.dark[8] : undefined,
-                },
+            padding={0}
+            header={{ height: HEADER_HEIGHT }}
+            aside={{
+                width: { sm: 200, lg: 300 },
+                breakpoint: 'sm',
+                collapsed: { desktop: !isRightSideBarShown, mobile: !isRightSideBarShown },
             }}
-            navbarOffsetBreakpoint="sm"
-            asideOffsetBreakpoint="sm"
-
-            header={
-                <HeaderAction links={headerLinks} />
-            }
-
-            aside={
-                !pathsWithRightSidebar.includes(location.pathname) ? <></> :
-                    <RightSideBar onChangeHidden={handleRightSidebarChange}/>
-            }
         >
-            <AppRouter />
+            <AppShell.Header withBorder={false}>
+                <HeaderAction links={headerLinks} />
+            </AppShell.Header>
+
+            {isRightSideBarAvailable &&
+                <RightSideBar opened={isRightSideBarOpened} onChangeHidden={setOpenedRightSidebar} />
+            }
+
+            <AppShell.Main
+                pl="1rem"
+                pr={isRightSideBarShown ? undefined : '1rem'}
+                bg="light-dark(var(--mantine-color-body), var(--mantine-color-dark-8))"
+            >
+                <AppRouter />
+            </AppShell.Main>
         </AppShell>
     )
 };

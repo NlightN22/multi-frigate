@@ -1,10 +1,11 @@
-import { Image, ImageProps, Loader } from '@mantine/core';
+import { Image, Loader } from '@mantine/core';
+import { ImgProps } from '../../../types/image';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { proxyApi } from '../../../services/frigate.proxy/frigate.api';
 import RetryError from '../RetryError';
 
-export interface BlobImageProps extends ImageProps {
+export interface BlobImageProps extends ImgProps {
     src: string
     refetchOnError?: boolean
 }

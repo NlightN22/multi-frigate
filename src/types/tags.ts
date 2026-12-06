@@ -1,4 +1,4 @@
-import { SelectItem } from "@mantine/core";
+import { ComboboxItem } from "@mantine/core";
 import { z } from "zod";
 
 export const putUserTag = z.object({
@@ -22,7 +22,7 @@ export type CameraTag = z.infer<typeof cameraTag>
 export type GetUserTag = z.infer<typeof getUserTag>
 export type PutUserTag = z.infer<typeof putUserTag>
 
-export const mapUserTagsToSelectItems = (tags: GetUserTag[]): SelectItem[] => {
+export const mapUserTagsToSelectItems = (tags: GetUserTag[]): ComboboxItem[] => {
     return tags.map(tag => ({
         value: tag.id,
         label: tag.value

@@ -1,5 +1,7 @@
-import {IconArrowBadgeLeft, IconArrowBadgeRight} from "@tabler/icons-react";
-import {Button, ButtonProps, createStyles} from "@mantine/core";
+import { IconArrowBadgeLeft, IconArrowBadgeRight } from "@tabler/icons-react";
+import { Button, ButtonProps } from "@mantine/core";
+import cx from 'clsx';
+import classes from './SideButton.module.css';
 
 /**
  * @param side left or right
@@ -10,58 +12,20 @@ interface SideButtonProps extends ButtonProps {
     hide?: boolean,
 }
 
-interface Styles {
-    side: 'left' | 'right',
-    hide?: boolean
-}
-
-const handleHide = (side:'left' | 'right', hide?:boolean) => {
-    if (hide) {
-        if (side === 'left') return 'translateX(-100%)'
-        else return 'translateX(+100%)'
-    }
-    return 'translateX(0)'
-}
-
-const useStyles = createStyles((theme, {side, hide}: Styles ) => ({
-    side_button: {
-        display: "flex",
-        flexDirection: "column",
-        listStyle: "none",
-        margin: "0",
-        padding: "0",
-        paddingLeft: side === 'left' ? "0.7em" : '',
-        paddingRight: side === 'right' ? "0.7em" : '',
-        position: "fixed",
-        left: side === 'left' ? '-1em' : '',
-        right: side === 'right' ? '-1em' : '',
-        top: "50%",
-        height: "5em",
-        width: "2.5em",
-        transition: 'transform 0.3s ease-in-out',
-        transform: handleHide(side,hide),
-
-        ul: {
-            paddingLeft: "0em"
-        }
-    }
-}))
-
-export const SideButton = (props: SideButtonProps) => {
-    const {classes, cx} = useStyles({side: props.side, hide: props.hide})
-
+export const SideButton = ({ side, hide, className, onClick }: SideButtonProps) => {
     return (
         <Button
             radius="lg"
-            className={cx(classes.side_button, props.className,)}
-            onClick={props.onClick}
+            className={cx(classes.root, className)}
+            data-side={side}
+            data-hide={hide || undefined}
+            onClick={onClick}
         >
             <ul>
-                <li> {props.side === 'left' ? <IconArrowBadgeRight/> : <IconArrowBadgeLeft/>}</li>
-                <li>{props.side === 'left' ? <IconArrowBadgeRight/> : <IconArrowBadgeLeft/>}</li>
+                <li> {side === 'left' ? <IconArrowBadgeRight /> : <IconArrowBadgeLeft />}</li>
+                <li>{side === 'left' ? <IconArrowBadgeRight /> : <IconArrowBadgeLeft />}</li>
             </ul>
         </Button>
 
     );
 };
-

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Image, ImageProps, useMantineTheme } from '@mantine/core';
+import { Image, ImageProps, useComputedColorScheme } from '@mantine/core';
 
 interface LogoProps extends ImageProps {
     color?: string
+    onClick?: React.MouseEventHandler<HTMLImageElement>
 }
 
 const Logo = ({
@@ -10,15 +11,15 @@ const Logo = ({
     onClick,
     ...imageProps
 }: LogoProps) => {
-    const theme = useMantineTheme();
-    const src = theme.colorScheme === 'dark' ? "/logo-white.svg" : "/logo.svg"
+    const colorScheme = useComputedColorScheme('light');
+    const src = colorScheme === 'dark' ? "/logo-white.svg" : "/logo.svg"
 
     return (
         <Image
-            sx={{ cursor: "pointer" }}
-            height={40}
+            style={{ cursor: "pointer" }}
+            h={40}
+            w="auto"
             alt='Logo'
-            withPlaceholder
             src={src}
             onClick={onClick}
             {...imageProps}

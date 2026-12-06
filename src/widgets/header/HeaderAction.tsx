@@ -1,4 +1,4 @@
-import { Button, Container, Flex, Group, Header, Menu, createStyles, rem } from "@mantine/core";
+import { Button, Container, Flex, Group, Menu } from "@mantine/core";
 import { useNavigate } from 'react-router-dom';
 import { useAdminRole } from "../../hooks/useAdminRole";
 import { routesPath } from "../../router/routes.path";
@@ -7,45 +7,9 @@ import ColorSchemeToggle from "../../shared/components/buttons/ColorSchemeToggle
 import Logo from "../../shared/components/images/LogoImage";
 import DrawerMenu from "../../shared/components/menu/DrawerMenu";
 import { useKeycloak } from "@react-keycloak/web";
+import classes from "./HeaderAction.module.css";
 
-const HEADER_HEIGHT = rem(60)
-
-const useStyles = createStyles((theme) => ({
-    inner: {
-        height: HEADER_HEIGHT,
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-    },
-
-    leftMenu: {
-        flexWrap: "nowrap"
-    },
-
-    leftLinksMenu: {
-        [theme.fn.largerThan('md')]: {
-            display: 'none',
-        },
-        [theme.fn.smallerThan('sm')]: {
-            display: 'none',
-        },
-    },
-
-    centerLinksMenu: {
-        position: "absolute",
-        left: "50%",
-        transform: "translateX(-50%)",
-        [theme.fn.smallerThan('md')]: {
-            display: 'none',
-        },
-
-    },
-
-    colorToggle: {
-        [theme.fn.smallerThan('md')]: { display: 'none' }
-    }
-
-}))
+export const HEADER_HEIGHT = 60
 
 export interface LinkItem {
     label: string
@@ -55,11 +19,10 @@ export interface LinkItem {
 
 export interface HeaderActionProps {
     links: LinkItem[],
-    logo?: JSX.Element
+    logo?: React.JSX.Element
 }
 
 export const HeaderAction = ({ links }: HeaderActionProps) => {
-    const { classes } = useStyles();
     const navigate = useNavigate()
     const { isAdmin } = useAdminRole()
     const { keycloak, initialized } = useKeycloak()
@@ -71,7 +34,7 @@ export const HeaderAction = ({ links }: HeaderActionProps) => {
     const items = links.filter(link => !(link.admin && !isAdmin)).map(link =>
         <Menu key={link.label} trigger="hover" transitionProps={{ exitDuration: 0 }} withinPortal>
             <Menu.Target>
-                <Button variant="subtle" uppercase onClick={() => handleNavigate(link.link)}>
+                <Button variant="subtle" tt="uppercase" onClick={() => handleNavigate(link.link)}>
                     {link.label}
                 </Button>
             </Menu.Target>
@@ -81,7 +44,7 @@ export const HeaderAction = ({ links }: HeaderActionProps) => {
     const userName = keycloak.tokenParsed?.preferred_username + (isAdmin ? ' (admin)' : '')
 
     return (
-        <Header height={HEADER_HEIGHT} sx={{ borderBottom: 0 }}>
+        <>
             <Container className={classes.inner} fluid>
                 <Flex wrap='nowrap' >
                     <Logo onClick={() => handleNavigate(routesPath.MAIN_PATH)} />
@@ -93,11 +56,11 @@ export const HeaderAction = ({ links }: HeaderActionProps) => {
                 <Container className={classes.centerLinksMenu}>
                     {items}
                 </Container>
-                <Group position="right">
+                <Group justify="flex-end">
                     <ColorSchemeToggle className={classes.colorToggle} />
                     <UserMenu user={{ name: userName, image: "" }} />
                 </Group>
             </Container>
-        </Header >
+        </>
     )
 }

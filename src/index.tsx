@@ -1,3 +1,7 @@
+import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
+import '@mantine/dates/styles.css';
+import '@mantine/carousel/styles.css';
 import { ReactKeycloakProvider } from '@react-keycloak/web';
 import { createContext } from 'react';
 import ReactDOM from 'react-dom/client';

@@ -1,15 +1,15 @@
-import { Center, Loader, MantineStyleSystemProps, SpacingValue, SystemProp } from '@mantine/core';
+import { Center, Loader, MantineStyleProps, MantineSpacing, StyleProp } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { frigateApi, frigateQueryKeys } from '../../../services/frigate.proxy/frigate.api';
 import RetryError from '../RetryError';
 import OneSelectFilter, { OneSelectItem } from './OneSelectFilter';
 
-interface HostSelectProps extends MantineStyleSystemProps {
+interface HostSelectProps extends MantineStyleProps {
     label?: string
     valueId?: string
     defaultId?: string
-    spaceBetween?: SystemProp<SpacingValue>
+    spaceBetween?: StyleProp<MantineSpacing>
     placeholder?: string
     onChange?: (value: string) => void
     onSuccess?: () => void

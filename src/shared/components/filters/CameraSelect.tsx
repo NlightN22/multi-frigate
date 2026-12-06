@@ -1,4 +1,4 @@
-import { Loader, MantineStyleSystemProps, SpacingValue, SystemProp } from '@mantine/core';
+import { Loader, MantineStyleProps, MantineSpacing, StyleProp } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { FC, useEffect } from 'react';
 import { frigateApi, frigateQueryKeys } from '../../../services/frigate.proxy/frigate.api';
@@ -6,12 +6,12 @@ import RetryError from '../RetryError';
 import OneSelectFilter, { OneSelectItem } from './OneSelectFilter';
 
 
-interface CameraSelectProps extends MantineStyleSystemProps {
+interface CameraSelectProps extends MantineStyleProps {
     hostId: string
     label?: string
     valueId?: string
     defaultId?: string
-    spaceBetween?: SystemProp<SpacingValue>
+    spaceBetween?: StyleProp<MantineSpacing>
     placeholder?: string
     onChange?: (value: string) => void
     onSuccess?: () => void

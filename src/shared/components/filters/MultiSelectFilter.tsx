@@ -1,17 +1,17 @@
-import { Box, Flex, MultiSelect, MultiSelectProps, SelectItem, SpacingValue, SystemProp, Text } from '@mantine/core';
+import { Box, Flex, MultiSelect, MultiSelectProps, ComboboxItem, MantineSpacing, StyleProp, Text } from '@mantine/core';
 import { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import CloseWithTooltip from '../buttons/CloseWithTooltip';
 
 interface MultiSelectFilterProps extends MultiSelectProps {
     id?: string
-    data: SelectItem[]
-    spaceBetween?: SystemProp<SpacingValue>
+    data: ComboboxItem[]
+    spaceBetween?: StyleProp<MantineSpacing>
     label?: string
     defaultValue?: string[]
     textClassName?: string
     selectProps?: MultiSelectProps,
-    display?: SystemProp<CSSProperties['display']>
+    display?: StyleProp<CSSProperties['display']>
     showClose?: boolean,
     changedState?(value: string[], id?: string): void
     onClose?(): void

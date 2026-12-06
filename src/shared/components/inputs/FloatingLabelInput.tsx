@@ -1,4 +1,4 @@
-import { PasswordInput, TextInput, TextInputProps, createStyles } from '@mantine/core';
+import { PasswordInput, PasswordInputProps, TextInput, TextInputProps } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import classes from './FloatingLabelInput.module.css';
 
@@ -37,7 +37,7 @@ export const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
         return (
             <PasswordInput 
             value={value}
-            classNames={classes}
+            classNames={classes as Record<string, string>}
             onChange={handleChange}
             onFocus={handleFocused}
             onBlur={() => setFocused(false)}
@@ -45,7 +45,7 @@ export const FloatingLabelInput: React.FC<FloatingLabelInputProps> = ({
             autoComplete="nope"
             data-floating={floating}
             labelProps={{ 'data-floating': floating }}
-            {...rest}
+            {...(rest as unknown as PasswordInputProps)}
             />
         )
     }

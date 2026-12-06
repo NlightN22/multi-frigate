@@ -25,7 +25,7 @@ const EventPanel = ({
         <>
             {playedURL && playedURL === videoURL ? <VideoPlayer videoUrl={playedURL} /> : <></>}
             <Flex w='100%' justify='space-between'>
-                <Group spacing='xs'>
+                <Group gap='xs'>
                     <Text fw={700}>{t('camera')}:</Text>
                     <Text>{event.camera}</Text>
                 </Group>

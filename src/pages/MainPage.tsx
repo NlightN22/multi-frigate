@@ -138,7 +138,7 @@ const MainPage = () => {
                     maw={400}
                     style={{ flexGrow: 1 }}
                     placeholder={t('search')}
-                    icon={<IconSearch size="0.9rem" stroke={1.5} />}
+                    leftSection={<IconSearch size="0.9rem" stroke={1.5} />}
                     value={searchQuery || undefined}
                     onChange={onInputChange}
                 />

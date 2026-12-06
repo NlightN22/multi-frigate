@@ -9,9 +9,7 @@ const TestItem = () => {
     return (<Paper
         ref={ref}
         m='0.2rem' w='10rem' h='10rem'
-        sx={(theme) => ({
-            backgroundColor: entry?.isIntersecting ? theme.colors.green[9] : theme.colors.red[9],
-        })}
+        bg={entry?.isIntersecting ? 'green.9' : 'red.9'}
     />)
 };
 

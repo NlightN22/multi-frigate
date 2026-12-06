@@ -1,35 +1,10 @@
-import { Burger, Drawer, Flex, UnstyledButton, createStyles } from '@mantine/core';
+import { Burger, Drawer, Flex, UnstyledButton } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import React from 'react';
 import { LinkItem } from '../../../widgets/header/HeaderAction';
 import { useNavigate } from 'react-router-dom';
 import { useAdminRole } from '../../../hooks/useAdminRole';
-
-const useStyles = createStyles((theme) => ({
-    burger: {
-        [theme.fn.largerThan('sm')]: {
-            display: 'none',
-        },
-    },
-    drawerButton: {
-        color: theme.colorScheme === 'dark' ? '#a5d8ff' : '#228be6',
-        fontWeight: 600,
-        fontSize: '1.2rem',
-        margin: '0.3rem',
-        height: '2.5rem',
-        textAlign: 'center',
-        borderRadius: '0.5rem',
-        transition: 'background-color 0.5s',
-        '&:hover': {
-            backgroundColor: theme.colorScheme === 'dark' ? theme.fn.darken(theme.colors.cyan[9], 0.5) : theme.colors.cyan[1],
-        },
-        '&:active': {
-            backgroundColor: theme.colorScheme === 'dark' ?
-                theme.fn.darken(theme.colors.cyan[9], 0.6) :
-                theme.fn.darken(theme.colors.cyan[1], 0.1),
-        }
-    },
-}))
+import classes from './DrawerMenu.module.css';
 
 interface DrawerMenuProps {
     links: LinkItem[],
@@ -42,7 +17,6 @@ const DrawerMenu = ({
     const isAdmin = useAdminRole()
 
 
-    const { classes } = useStyles();
     const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false)
 
     const handleNavigate = (link: string) => {

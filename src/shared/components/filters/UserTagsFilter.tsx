@@ -1,10 +1,8 @@
-import { SelectItem } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconAlertCircle } from '@tabler/icons-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { z } from 'zod';
 import { frigateApi, frigateQueryKeys } from '../../../services/frigate.proxy/frigate.api';
 import { mapUserTagsToSelectItems, PutUserTag } from '../../../types/tags';
 import RetryError from '../RetryError';
@@ -35,14 +33,6 @@ const UserTagsFilter: React.FC<UserTagsFilterProps> = ({
         queryKey: [frigateQueryKeys.getUserTags],
         queryFn: frigateApi.getUserTags
     })
-
-    const SelectItemSchema = z.object({
-        value: z.string(),
-        label: z.string().optional(),
-        selected: z.boolean().optional(),
-        disabled: z.boolean().optional(),
-        group: z.string().optional(),
-    }).passthrough();
 
     const [tagsError, setTagsError] = useState<string>('')
 
@@ -118,18 +108,10 @@ const UserTagsFilter: React.FC<UserTagsFilterProps> = ({
         addTag(newTag)
     }
 
-    const onCreate = (query: string | SelectItem | null | undefined) => {
+    const onCreate = (query: string) => {
         setTagsError('')
-        const parseQuery = SelectItemSchema.safeParse(query)
-        if (typeof query === 'string') {
-            if (!validateNewTag(query)) return undefined
-            saveNewTag(query)
-        }
-        else if (parseQuery.success) {
-            const parsedQuery = parseQuery.data as SelectItem
-            if (!validateNewTag(parsedQuery.value)) return undefined
-            saveNewTag(parsedQuery.value)
-        }
+        if (!validateNewTag(query)) return
+        saveNewTag(query)
     }
 
     if (isPending) return <CenteredCogwheelLoader />

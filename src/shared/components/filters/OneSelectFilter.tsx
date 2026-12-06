@@ -1,4 +1,4 @@
-import { Box, Flex, Select, SelectProps, SpacingValue, SystemProp, Text } from '@mantine/core';
+import { Box, Flex, Select, SelectProps, MantineSpacing, StyleProp, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import CloseWithTooltip from '../buttons/CloseWithTooltip';
 
@@ -11,10 +11,10 @@ export interface OneSelectItem {
     disabled?: boolean
 }
 
-export interface OneSelectFilterProps extends SelectProps {
+export interface OneSelectFilterProps extends Omit<SelectProps, 'data' | 'onChange' | 'defaultValue' | 'value'> {
     id?: string
     data: OneSelectItem[]
-    spaceBetween?: SystemProp<SpacingValue>
+    spaceBetween?: StyleProp<MantineSpacing>
     label?: string
     defaultValue?: string | null
     textClassName?: string
@@ -32,8 +32,8 @@ const OneSelectFilter = ({
 }: OneSelectFilterProps) => {
     const { t } = useTranslation()
 
-    const handleOnChange = (value: string) => {
-        if (onChange) onChange(value, id,)
+    const handleOnChange = (value: string | null) => {
+        if (onChange) onChange(value ?? '', id,)
     }
 
     const handleOnClose = () => {

@@ -130,12 +130,16 @@ const VideoDownloader = ({
     if (startUnixTime === 0 || endUnixTime === 0) return null
     if (error) return <RetryError onRetry={() => createVideo.mutate()} />
     if (link && progress && !videoSrc) return (
-        <Progress w='100%' value={progress} size='xl' radius='xl' label={`${progress.toFixed(2)}%`} />
+        <Progress.Root w='100%' size='xl' radius='xl'>
+            <Progress.Section value={progress}>
+                <Progress.Label>{`${progress.toFixed(2)}%`}</Progress.Label>
+            </Progress.Section>
+        </Progress.Root>
     )
 
     const getReadyDownload = (
         // link example http://my-proxy-server/hostname:4000/exports/HOME_1_Backyard_2024_02_26_16_25__2024_02_26_16_26.mp4
-        <Button component="a" href={videoSrc} download variant="outline" leftIcon={<IconExternalLink size="0.9rem" />}>
+        <Button component="a" href={videoSrc} download variant="outline" leftSection={<IconExternalLink size="0.9rem" />}>
             Ready! Download?
         </Button>
     )

@@ -58,7 +58,7 @@ const AutoUpdatedImage = ({
     }
   }, [imageBlob])
 
-  if (!enabled) return <Text align="center">Camera is disabled in config, no stream or snapshot available!</Text>
+  if (!enabled) return <Text ta="center">Camera is disabled in config, no stream or snapshot available!</Text>
 
   if (isPending || !imageSrc) return <CogwheelLoader />
 
@@ -66,7 +66,7 @@ const AutoUpdatedImage = ({
 
   return (
     <Flex direction="column" justify="center" h="100%">
-      <Image ref={ref} src={imageSrc} alt="Dynamic Content" {...rest} withPlaceholder />
+      <Image ref={ref} src={imageSrc} alt="Dynamic Content" {...(rest as object)} />
     </Flex>)
 };
 

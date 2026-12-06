@@ -1,0 +1,36 @@
+.inner {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leftMenu {
+  flex-wrap: nowrap;
+}
+
+/* hidden on >= md and on < sm, same as before */
+.leftLinksMenu {
+  @media (min-width: 62em) {
+    display: none;
+  }
+  @media (max-width: 47.99em) {
+    display: none;
+  }
+}
+
+.centerLinksMenu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  @media (max-width: 61.99em) {
+    display: none;
+  }
+}
+
+.colorToggle {
+  @media (max-width: 61.99em) {
+    display: none;
+  }
+}

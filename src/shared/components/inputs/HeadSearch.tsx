@@ -13,7 +13,7 @@ const HeadSearch = ({ search, onChange }: HeadSearchProps) => {
             maw={400}
             style={{ flexGrow: 1 }}
             placeholder="Search..."
-            icon={<IconSearch size="0.9rem" stroke={1.5} />}
+            leftSection={<IconSearch size="0.9rem" stroke={1.5} />}
             value={search}
             onChange={onChange}
         />
