@@ -95,8 +95,8 @@ const CreatableMultiSelect: React.FC<CreatableMultiSelectProps> = ({
                 defaultValue={defaultValue}
                 itemComponent={forwardRef((itemProps, ref) => (
                     <DeletableItem
-                        {...itemProps}
-                        ref={ref} // передаем ref в DeletableItem
+                        {...(itemProps as any)}
+                        ref={ref as any} // передаем ref в DeletableItem
                         onTrashClick={handleTrashClick} // передаем коллбэк сюда напрямую
                     />
                 ))}

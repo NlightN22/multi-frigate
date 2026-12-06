@@ -16,6 +16,7 @@ import { GetFrigateHost } from '../services/frigate.proxy/frigate.schema';
 import OverlayCogwheelLoader from '../shared/components/loaders/OverlayCogwheelLoader';
 import { isProduction } from '../shared/env.const';
 import { SaveOption } from '../types/saveConfig';
+import YamlWorker from 'monaco-yaml/yaml.worker?worker';
 import Forbidden from './403';
 import RetryErrorPage from './RetryErrorPage';
 
@@ -24,7 +25,7 @@ window.MonacoEnvironment = {
   getWorker(moduleId, label) {
     switch (label) {
       case 'yaml':
-        return new Worker(new URL('monaco-yaml/yaml.worker', import.meta.url))
+        return new YamlWorker()
       default:
         throw new Error(`Unknown label ${label}`)
     }
