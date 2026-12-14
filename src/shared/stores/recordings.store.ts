@@ -13,11 +13,13 @@ export type RecordForPlay = {
 
 
 export class RecordingsStore {
+    // Every field needs an initial value: a field without one does not exist yet when
+    // makeAutoObservable(this) runs, so it would not be observable.
     constructor() {
         makeAutoObservable(this)
     }
 
-    private _playedURL: string | undefined
+    private _playedURL: string | undefined = undefined
     public get playedItem(): string | undefined {
         return this._playedURL
     }
@@ -25,14 +27,14 @@ export class RecordingsStore {
         this._playedURL = value
     }
 
-    private _hostIdParam: string | undefined
+    private _hostIdParam: string | undefined = undefined
     public get hostIdParam(): string | undefined {
         return this._hostIdParam
     }
     public set hostIdParam(value: string | undefined) {
         this._hostIdParam = value
     }
-    private _cameraIdParam: string | undefined
+    private _cameraIdParam: string | undefined = undefined
     public get cameraIdParam(): string | undefined {
         return this._cameraIdParam
     }
@@ -40,14 +42,14 @@ export class RecordingsStore {
         this._cameraIdParam = value
     }
 
-    private _filteredHost: GetFrigateHost | undefined
+    private _filteredHost: GetFrigateHost | undefined = undefined
     public get filteredHost(): GetFrigateHost | undefined {
         return this._filteredHost
     }
     public set filteredHost(value: GetFrigateHost | undefined) {
         this._filteredHost = value
     }
-    private _filteredCamera: GetCameraWHostWConfig | undefined
+    private _filteredCamera: GetCameraWHostWConfig | undefined = undefined
     public get filteredCamera(): GetCameraWHostWConfig | undefined {
         return this._filteredCamera
     }
